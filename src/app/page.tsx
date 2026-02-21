@@ -39,7 +39,12 @@ export default function HomePage() {
           <Link href="/signup" className="btn btn-primary btn-lg">
             Create Your Proof Page →
           </Link>
-          <a href="#features" className="btn btn-secondary btn-lg">See How It Works</a>
+          <button
+            className="btn btn-secondary btn-lg"
+            onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            See How It Works ↓
+          </button>
         </div>
       </section>
 
@@ -56,10 +61,10 @@ export default function HomePage() {
         <div className="features-grid">
           {[
             { icon: '📷', title: 'Screenshot to Proof', desc: 'Upload a screenshot of any chat or message. Our AI reads and structures it instantly.' },
-            { icon: '🎙️', title: 'Voice Note Processing', desc: 'Record a voice testimonial or upload audio. Whisper AI transcribes and structures the content.' },
+            { icon: '🎙️', title: 'Voice Note Processing', desc: 'Record a voice testimonial or upload audio. AI transcribes and structures the content automatically.' },
             { icon: '✍️', title: 'Text Testimonials', desc: 'Paste any raw text. AI extracts key results, service type, and crafts a headline for you.' },
             { icon: '🔗', title: 'Public Credibility Page', desc: 'Get a shareable link at proofly.app/yourname. Show clients your proof before they even ask.' },
-            { icon: '🤖', title: 'AI Structuring', desc: 'GPT-4o extracts headlines, outcomes, and service type to make every testimonial shine.' },
+            { icon: '🤖', title: 'AI Structuring', desc: 'Our AI extracts headlines, outcomes, and service type to make every testimonial shine.' },
             { icon: '🛡️', title: 'Full Control', desc: 'Toggle visibility, reorder blocks, edit AI output, and manage everything from your dashboard.' },
           ].map((f) => (
             <div key={f.title} className="feature-card">

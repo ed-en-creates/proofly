@@ -87,9 +87,13 @@ export default function SignupPage() {
                             value={form.username}
                             onChange={e => setForm({ ...form, username: e.target.value.replace(/\s/g, '').toLowerCase() })}
                             pattern="[a-z0-9_-]+"
+                            minLength={3}
                             title="Lowercase letters, numbers, hyphens and underscores only"
                             required
                         />
+                        <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px', display: 'block' }}>
+                            At least 3 characters. Letters, numbers, hyphens (-) and underscores (_) only.
+                        </span>
                         {form.username && (
                             <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                                 Your page: /p/{form.username}
@@ -122,6 +126,9 @@ export default function SignupPage() {
                             minLength={8}
                             required
                         />
+                        <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px', display: 'block' }}>
+                            At least 8 characters.
+                        </span>
                     </div>
 
                     {error && <p className="form-error">{error}</p>}
